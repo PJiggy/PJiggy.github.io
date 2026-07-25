@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineTime — Movie Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  /* your entire CSS exactly as you pasted it */
+  :root{
+    --bg:#0c0b12; --bg-raised:#17151f; --bg-card:#1e1b28;
+    --line:#322d40; --ink:#f1ede4; --ink-dim:#a9a3b8;
+    --gold:#e8b34c; --gold-dim:#8a6a2e;
+    --velvet:#a3223f; --velvet-dim:#5c1526;
+    --up:#6fae7f; --down:#c46a6a;
+    --radius:10px;
+    --font-display:'Bebas Neue', sans-serif;
+    --font-body:'Archivo', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font-body); line-height:1.5;
+  }
+  ::selection{ background:var(--gold); color:#1a1a1a; }
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  button{ font-family:inherit; cursor:pointer; }
+  input,select,textarea{ font-family:inherit; }
+
+  header.marquee{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(180deg, rgba(12,11,18,.97), rgba(12,11,18,.94));
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .marquee-bulbs{
+    height:6px;
+    background-image: radial-gradient(circle, var(--gold) 1.5px, transparent 1.6px);
+    background-size: 18px 6px;
+    background-position:center;
+    opacity:.55;
+    animation: bulbFlicker 3s linear infinite;
+  }
+  @keyframes bulbFlicker{0%,100%{opacity:.55;}50%{opacity:.9;}}
+
+  .header-inner{
+    max-width:1180px; margin:0 auto; padding:18px 24px 16px;
+    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+/* ---------- Star picker (review form) ---------- */
+.star-picker span {
+  cursor: pointer;
+  font-size: 22px;
+  color: var(--ink-dim);
+  transition: color .15s;
+}
+
+.star-picker span.filled {
+  color: var(--gold);
+}
+
+  .brand{
+    font-family:var(--font-display); font-size:34px;
+    letter-spacing:2px; color:var(--gold);
+    text-shadow:0 0 18px rgba(232,179,76,.35);
+    white-space:nowrap;
+  }
+  .brand span{ color:var(--ink); }
+
+  .search-wrap{ flex:1 1 260px; min-width:200px; position:relative; }
+  .search-wrap input{
+    width:100%; padding:10px 14px 10px 36px;
+    background:var(--bg-raised); border:1px solid var(--line);
+    color:var(--ink); border-radius:999px; font-size:14px;
+  }
+  .search-wrap input::placeholder{ color:var(--ink-dim); }
+  .search-wrap svg{
+    position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    width:15px; height:15px; stroke:var(--ink-dim);
+  }
+
+  .header-actions{ display:flex; gap:10px; align-items:center; }
+  .btn{
+    border:1px solid var(--line); background:var(--bg-raised); color:var(--ink);
+    padding:9px 16px; border-radius:999px; font-size:13.5px; font-weight:600;
+    transition:border-color .15s, color .15s;
+  }
+  .btn:hover{ border-color:var(--gold); color:var(--gold); }
+  .btn.active{ border-color:var(--gold); color:var(--gold); background:rgba(232,179,76,.08); }
+  .btn.primary{ background:var(--gold); border-color:var(--gold); color:#231a06; }
+  .btn.primary:hover{ filter:brightness(1.08); }
+
+  .filter-bar{
+    max-width:1180px; margin:0 auto; padding:0 24px 18px;
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+  }
+  .filter-bar select{
+    background:var(--bg-raised); color:var(--ink); border:1px solid var(--line);
+    padding:8px 12px; border-radius:8px; font-size:13.5px;
+  }
+  .result-count{ color:var(--ink-dim); font-size:13px; margin-left:auto; }
+
+  main{ max-width:1180px; margin:0 auto; padding:28px 24px 80px; }
+
+  .grid{
+    display:grid; gap:20px;
+    grid-template-columns:repeat(auto-fill, minmax(210px,1fr));
+  }
+  .card{
+    background:var(--bg-card); border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden;
+    display:flex; flex-direction:column; cursor:pointer;
+    transition:transform .15s, border-color .15s;
+    position:relative;
+  }
+  .card:hover{ transform:translateY(-3px); border-color:var(--gold-dim); }
+
+  .poster{
+    height:250px; display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:15px; letter-spacing:1px;
+    color:rgba(255,255,255,.75); text-align:center; padding:10px;
+    position:relative;
+  }
+  .poster .year-tag{
+    position:absolute; top:8px; left:8px; background:rgba(0,0,0,.45);
+    padding:2px 8px; border-radius:999px; font-size:11px;
+  }
+  .watch-toggle{
+    position:absolute; top:8px; right:8px; width:28px; height:28px;
+    border-radius:50%; background:rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.25);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink); font-size:14px;
+  }
+  .watch-toggle.on{ background:var(--gold); color:#231a06; border-color:var(--gold); }
+
+  .card-body{ padding:14px 14px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .card-title{ font-weight:700; font-size:15px; }
+  .card-meta{ font-size:12px; color:var(--ink-dim); }
+  .stars-row{ display:flex; align-items:center; gap:6px; margin-top:auto; }
+  .stars{ color:var(--gold); letter-spacing:1px; font-size:14px; }
+  .avg-num{ font-size:12.5px; color:var(--ink-dim); }
+
+  .empty-state{
+    grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--ink-dim);
+  }
+
+  .overlay{
+    position:fixed; inset:0; background:rgba(6,5,10,.72);
+    display:none; align-items:flex-start; justify-content:center;
+    padding:40px 16px; overflow-y:auto; z-index:100;
+  }
+  .overlay.open{ display:flex; }
+
+  .modal{
+    background:var(--bg-card); border:1px solid var(--line);
+    border-radius:14px; width:100%; max-width:640px;
+    padding:0; animation:pop .18s ease-out;
+  }
+  @keyframes pop{ from{ transform:translateY(8px); opacity:0;} to{ transform:translateY(0); opacity:1;} }
+
+</style>
+</head>
+
+<body>
+
+<header class="marquee">
+  <div class="marquee-bulbs"></div>
+
+  <div class="header-inner">
+    <div class="brand">Cine<span>Time</span></div>
+
+    <div class="search-wrap">
+      <input id="searchInput" placeholder="Search movies…">
+    </div>
+
+    <div class="header-actions">
+      <button id="watchlistBtn" class="btn">☆ Watchlist</button>
+      <button id="authBtn" class="btn">Log in</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <select id="genreFilter"></select>
+    <select id="sortSelect">
+      <option value="rating">Sort by rating</option>
+      <option value="recent">Most recent</option>
+      <option value="az">A → Z</option>
+    </select>
+    <span id="resultCount" class="result-count"></span>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="movieGrid"></div>
+</main>
+
+<!-- Movie modal -->
+<div class="overlay" id="movieOverlay">
+  <div class="modal" id="movieModal"></div>
+</div>
+
+<!-- Auth modal -->
+<div class="overlay" id="authOverlay">
+  <div class="modal small">
+    <div class="modal-head">
+      <h2>Account</h2>
+      <button id="authClose" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs" style="display:flex; gap:8px; margin-bottom:12px;">
+        <button id="authTabLogin" class="btn active" type="button">Log in</button>
+        <button id="authTabRegister" class="btn" type="button">Register</button>
+      </div>
+
+      <div id="authLoginPanel">
+        <form id="authLoginForm">
+          <div>
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" type="text" placeholder="Your username">
+          </div>
+          <div>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Your password">
+          </div>
+          <button class="btn primary" style="margin-top:12px;">Log in</button>
+        </form>
+      </div>
+
+      <div id="authRegisterPanel" style="display:none;">
+        <form id="authRegisterForm">
+          <div>
+            <label for="registerUsername">Username</label>
+            <input id="registerUsername" type="text" placeholder="Choose a username">
+          </div>
+          <div>
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" placeholder="Choose a password">
+          </div>
+          <div>
+            <label for="registerConfirm">Confirm password</label>
+            <input id="registerConfirm" type="password" placeholder="Repeat password">
+          </div>
+          <button class="btn primary" style="margin-top:12px;">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- REQUIRED: load your JS modules -->
+<script type="module" src="./main.js"></script>
+
+</body>
+</html>

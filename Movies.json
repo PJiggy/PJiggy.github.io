@@ -1,0 +1,238 @@
+[
+  {
+    "id": "m1",
+    "title": "Nightglass",
+    "year": 2023,
+    "director": "Ada Renwick",
+    "color": "linear-gradient(160deg,#1c2a4a,#0c0b12)",
+    "synopsis": "A signal engineer on a dying orbital station must decide whether the voice she hears in the static is first contact \u2014 or her own mind unraveling.",
+    "reviews": [
+      {
+        "user": "orbitwatcher",
+        "rating": 5,
+        "text": "The sound design alone is worth the price of admission. Genuinely unsettling in the best way.",
+        "up": 12,
+        "down": 1,
+        "date": "2026-06-02"
+      },
+      {
+        "user": "k.delacroix",
+        "rating": 4,
+        "text": "Slow first act, but the final twenty minutes recontextualize everything.",
+        "up": 8,
+        "down": 2,
+        "date": "2026-05-19"
+      }
+    ],
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "m2",
+    "title": "Paper Lanterns",
+    "year": 2022,
+    "director": "Minh Truong",
+    "color": "linear-gradient(160deg,#4a2233,#0c0b12)",
+    "synopsis": "Three siblings return to their childhood home after their mother's passing and are forced to confront the promises they never kept to each other.",
+    "reviews": [
+      {
+        "user": "filmfanatic22",
+        "rating": 5,
+        "text": "Quietly devastating. The dinner table scene is one of the best of the decade.",
+        "up": 24,
+        "down": 0,
+        "date": "2026-04-11"
+      },
+      {
+        "user": "reelcritic",
+        "rating": 4,
+        "text": "A little overlong, but the performances carry it completely.",
+        "up": 6,
+        "down": 1,
+        "date": "2026-03-28"
+      },
+      {
+        "user": "moviebuff_j",
+        "rating": 3,
+        "text": "Beautifully shot but emotionally distant for me personally.",
+        "up": 3,
+        "down": 4,
+        "date": "2026-02-14"
+      }
+    ],
+    "genres": [
+      "Drama"
+    ]
+  },
+  {
+    "id": "m3",
+    "title": "Static Pulse",
+    "year": 2024,
+    "director": "Rico Alvarez",
+    "color": "linear-gradient(160deg,#3a1414,#0c0b12)",
+    "synopsis": "A disavowed courier has eighteen hours to move a package across a city in lockdown, without ever knowing what's inside it.",
+    "reviews": [
+      {
+        "user": "actionjunkie",
+        "rating": 4,
+        "text": "Relentless pace. The highway sequence is the best stunt work I've seen in years.",
+        "up": 15,
+        "down": 2,
+        "date": "2026-06-15"
+      },
+      {
+        "user": "popcornpundit",
+        "rating": 3,
+        "text": "Style over substance, but the style is genuinely great.",
+        "up": 5,
+        "down": 3,
+        "date": "2026-05-30"
+      }
+    ],
+    "genres": [
+      "Action",
+      "Crime"
+    ]
+  },
+  {
+    "id": "m4",
+    "title": "The Understudy",
+    "year": 2021,
+    "director": "Priya Nandakumar",
+    "color": "linear-gradient(160deg,#4a3a14,#0c0b12)",
+    "synopsis": "A community theater actor accidentally becomes the lead in the biggest production of her life \u2014 and has no idea what play they're actually doing.",
+    "reviews": [
+      {
+        "user": "laughtracker",
+        "rating": 5,
+        "text": "I have not laughed this hard in a theater in a long time.",
+        "up": 19,
+        "down": 1,
+        "date": "2026-01-22"
+      },
+      {
+        "user": "reelcritic",
+        "rating": 4,
+        "text": "Sharp, warm, and surprisingly touching by the end.",
+        "up": 9,
+        "down": 0,
+        "date": "2025-12-30"
+      }
+    ],
+    "genres": [
+      "Comedy"
+    ]
+  },
+  {
+    "id": "m5",
+    "title": "Hollow Orchard",
+    "year": 2023,
+    "director": "Sven Bergqvist",
+    "color": "linear-gradient(160deg,#141c14,#0c0b12)",
+    "synopsis": "A family inherits an orchard where the trees appear to bear fruit exactly one day before someone in town dies.",
+    "reviews": [
+      {
+        "user": "horrorhound",
+        "rating": 5,
+        "text": "Genuinely creeped me out for days afterward. Restrained, patient, brutal ending.",
+        "up": 22,
+        "down": 1,
+        "date": "2026-06-20"
+      },
+      {
+        "user": "k.delacroix",
+        "rating": 2,
+        "text": "Too slow for my taste, though I respect the atmosphere it builds.",
+        "up": 4,
+        "down": 6,
+        "date": "2026-05-02"
+      }
+    ],
+    "genres": [
+      "Horror"
+    ]
+  },
+  {
+    "id": "m6",
+    "title": "Kite Season",
+    "year": 2020,
+    "director": "Haruto Ishii",
+    "color": "linear-gradient(160deg,#1c3a3a,#0c0b12)",
+    "synopsis": "A wordless, hand-painted story of a paper kite that drifts across a changing coastline over the span of one century.",
+    "reviews": [
+      {
+        "user": "animationaddict",
+        "rating": 5,
+        "text": "One of the most gorgeous things ever put on screen, animated or otherwise.",
+        "up": 31,
+        "down": 0,
+        "date": "2025-11-05"
+      },
+      {
+        "user": "moviebuff_j",
+        "rating": 5,
+        "text": "No dialogue needed. Utterly beautiful.",
+        "up": 14,
+        "down": 0,
+        "date": "2025-10-18"
+      }
+    ],
+    "genres": [
+      "Animation",
+      "Family"
+    ]
+  },
+  {
+    "id": "m7",
+    "title": "Low Tide",
+    "year": 2024,
+    "director": "Camille Foster",
+    "color": "linear-gradient(160deg,#14283a,#0c0b12)",
+    "synopsis": "A marine biologist discovers her research vessel's missing crew member left behind a log that implicates everyone still on board.",
+    "reviews": [
+      {
+        "user": "thrillseekerTV",
+        "rating": 4,
+        "text": "Tight, paranoid, and the ending doesn't cheat.",
+        "up": 11,
+        "down": 2,
+        "date": "2026-07-01"
+      }
+    ],
+    "genres": [
+      "Thriller",
+      "Crime"
+    ]
+  },
+  {
+    "id": "m8",
+    "title": "Every Sunday",
+    "year": 2019,
+    "director": "Isabelle Duquette",
+    "color": "linear-gradient(160deg,#3a1c2e,#0c0b12)",
+    "synopsis": "Two strangers keep meeting, decades apart, at the same caf\u00e9 table \u2014 but never quite at the same time.",
+    "reviews": [
+      {
+        "user": "reelcritic",
+        "rating": 4,
+        "text": "A gentle, melancholy structure that rewards patience.",
+        "up": 7,
+        "down": 1,
+        "date": "2025-09-09"
+      },
+      {
+        "user": "filmfanatic22",
+        "rating": 3,
+        "text": "Lovely premise, though the pacing wobbles in the middle.",
+        "up": 2,
+        "down": 1,
+        "date": "2025-08-27"
+      }
+    ],
+    "genres": [
+      "Romance"
+    ]
+  }
+]

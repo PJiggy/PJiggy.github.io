@@ -1,11 +1,24 @@
 // modal.js
 import { state, saveState } from './state.js';
 import { renderMovieModal, updateReviewVotesInModal } from './render.js';
+import { fetchOMDbDetails } from './data.js';
 
-export function openMovieModal(movie){
+export async function openMovieModal(movie){
   state.openMovieId = movie.id;
-  renderMovieModal(movie, state);
-  wireMovieModalEvents(movie);
+
+  // Fetch full OMDb details
+  const full = await fetchOMDbDetails(movie.id);
+
+  const fullMovie = {
+    ...movie,
+    poster: full?.Poster && full.Poster !== "N/A" ? full.Poster : movie.poster,
+    synopsis: full?.Plot || movie.synopsis,
+    genres: full?.Genre ? full.Genre.split(',').map(g => g.trim()) : movie.genres,
+    year: full?.Year || movie.year
+  };
+
+  renderMovieModal(fullMovie);
+  wireMovieModalEvents(fullMovie);
 }
 
 export function closeMovie(){
@@ -16,9 +29,14 @@ export function closeMovie(){
 function wireMovieModalEvents(movie){
   const modal = document.getElementById('movieModal');
 
+  /* -------------------------------------------------------
+     Close button
+  ------------------------------------------------------- */
   document.getElementById('closeMovieModal').addEventListener('click', closeMovie);
 
-  /* ---------- STAR PICKER ---------- */
+  /* -------------------------------------------------------
+     Star picker
+  ------------------------------------------------------- */
   let chosenRating = 0;
   const stars = modal.querySelectorAll('#starPicker span');
 
@@ -29,7 +47,9 @@ function wireMovieModalEvents(movie){
     });
   });
 
-  /* ---------- REVIEW SUBMISSION ---------- */
+  /* -------------------------------------------------------
+     Review submission
+  ------------------------------------------------------- */
   modal.querySelector('#reviewForm').addEventListener('submit', (e)=>{
     e.preventDefault();
 
@@ -56,33 +76,42 @@ function wireMovieModalEvents(movie){
 
     saveState();
 
-    // Re-render modal AND re-attach listeners
-    renderMovieModal(movie, state);
+    // Re-render modal and reattach listeners
+    renderMovieModal(movie);
     wireMovieModalEvents(movie);
   });
 
-  /* ---------- REVIEW VOTING ---------- */
+  /* -------------------------------------------------------
+     Review voting
+  ------------------------------------------------------- */
   modal.addEventListener('click', (e)=>{
     const btn = e.target.closest('[data-vote]');
     if(!btn) return;
 
     const idx = Number(btn.dataset.review);
-    const dir = btn.dataset.vote;
+    const dir = btn.dataset.vote; // "up" or "down"
     const key = `${movie.id}:${idx}`;
     const current = state.votes[key];
     const review = movie.reviews[idx];
 
+    // Remove vote if clicking same direction
     if(current === dir){
       review[dir]--;
       delete state.votes[key];
     } else {
+      // Switch vote
       if(current) review[current]--;
       review[dir]++;
       state.votes[key] = dir;
     }
 
     saveState();
-    updateReviewVotesInModal(movie.id, idx, review, state.votes);
+    updateReviewVotesInModal(movie.id, idx, review);
+  });
+}
+
+export { wireMovieModalEvents };
+
   });
 }
 

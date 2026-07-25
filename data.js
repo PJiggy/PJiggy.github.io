@@ -12,7 +12,7 @@ export async function searchOMDb(query){
 
     if(data.Response === "False" || !data.Search) return [];
 
-    return data.Search.slice(0, 5).map(item => ({
+    return data.Search.slice(0, 50).map(item => ({
       id: item.imdbID,
       title: item.Title,
       year: item.Year,
